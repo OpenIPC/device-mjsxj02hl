@@ -11,5 +11,5 @@ fw_setenv osmem 35M
 $(dirname $0)/autoconfig/usr/sbin/led_control.sh -o 1 -b 1
 
 # Wipe overlay partition and reboot
-flash_eraseall -j /dev/mtd4
+flash_eraseall -j /dev/$(awk -F: '/"rootfs_data"/ {print $1}' /proc/mtd)
 reboot
